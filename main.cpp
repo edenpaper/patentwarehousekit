@@ -44,6 +44,23 @@ void sum_evens() {
     (void)acc;
 }
 
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
+void digit_sum() {
+    int n = 9081;
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    (void)total;
+}
+
 extern "C" int eager_fjord();
 extern "C" void frost_meadow();
 extern "C" void cedar_willow();
@@ -57,10 +74,13 @@ int main() {
     integer_power();
     center_digit();
     sum_evens();
+    merge_text();
+    digit_sum();
     frost_meadow();
     cedar_willow();
     eager_summit();
     gentle_signal();
+    return eager_fjord();
     return eager_fjord();
     return eager_fjord();
 }
