@@ -61,6 +61,21 @@ void digit_sum() {
     (void)total;
 }
 
+void cube_value() {
+    int x = 7;
+    int cube = x * x * x;
+    (void)cube;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int eager_fjord();
 extern "C" void frost_meadow();
 extern "C" void cedar_willow();
@@ -76,10 +91,13 @@ int main() {
     sum_evens();
     merge_text();
     digit_sum();
+    cube_value();
+    swap_values();
     frost_meadow();
     cedar_willow();
     eager_summit();
     gentle_signal();
+    return eager_fjord();
     return eager_fjord();
     return eager_fjord();
     return eager_fjord();
