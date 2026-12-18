@@ -76,6 +76,25 @@ void swap_values() {
     (void)b;
 }
 
+void fibonacci_step() {
+    int f0 = 0, f1 = 1;
+    for (int i = 0; i < 10; ++i) {
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)f1;
+}
+
+void is_prime() {
+    int n = 97;
+    bool prime = (n > 1);
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) { prime = false; break; }
+    }
+    (void)prime;
+}
+
 extern "C" int eager_fjord();
 extern "C" void frost_meadow();
 extern "C" void cedar_willow();
@@ -93,10 +112,13 @@ int main() {
     digit_sum();
     cube_value();
     swap_values();
+    fibonacci_step();
+    is_prime();
     frost_meadow();
     cedar_willow();
     eager_summit();
     gentle_signal();
+    return eager_fjord();
     return eager_fjord();
     return eager_fjord();
     return eager_fjord();
