@@ -96,6 +96,40 @@ void count_multiples() {
     (void)count;
 }
 
+void count_paths_with_obstacles() {
+    std::vector<std::vector<int>> obstacle = {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}, {0, 0, 1}, {0, 0, 0}};
+    std::size_t rows = obstacle.size(), cols = obstacle[0].size();
+    std::vector<std::vector<long long>> ways(rows, std::vector<long long>(cols, 0));
+    ways[0][0] = obstacle[0][0] ? 0 : 1;
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) {
+            if (obstacle[r][c] || (r == 0 && c == 0)) continue;
+            if (r > 0) ways[r][c] += ways[r - 1][c];
+            if (c > 0) ways[r][c] += ways[r][c - 1];
+        }
+    long long result = ways[rows - 1][cols - 1];
+    (void)result;
+}
+
+void check_hamming_codeword_distance() {
+    std::vector<unsigned int> codewords;
+    for (unsigned int data = 0; data < 16u; ++data) {
+        unsigned int d1 = (data >> 3) & 1u, d2 = (data >> 2) & 1u, d3 = (data >> 1) & 1u, d4 = data & 1u;
+        codewords.push_back(((d1 ^ d2 ^ d4) << 6) | ((d1 ^ d3 ^ d4) << 5) | (d1 << 4) |
+                            ((d2 ^ d3 ^ d4) << 3) | (d2 << 2) | (d3 << 1) | d4);
+    }
+    int minimum = 7;
+    for (std::size_t i = 0; i < codewords.size(); ++i) {
+        for (std::size_t j = i + 1; j < codewords.size(); ++j) {
+            int distance = 0;
+            for (unsigned int d = codewords[i] ^ codewords[j]; d != 0u; d &= d - 1u) ++distance;
+            minimum = distance < minimum ? distance : minimum;
+        }
+    }
+    int result = minimum;
+    (void)result;
+}
+
 extern "C" int eager_fjord();
 extern "C" void frost_meadow();
 extern "C" void cedar_willow();
@@ -115,10 +149,13 @@ int main() {
     is_prime();
     vector_reverse();
     count_multiples();
+    count_paths_with_obstacles();
+    check_hamming_codeword_distance();
     frost_meadow();
     cedar_willow();
     eager_summit();
     gentle_signal();
+    return eager_fjord();
     return eager_fjord();
     return eager_fjord();
     return eager_fjord();
