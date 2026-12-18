@@ -44,23 +44,6 @@ void sum_evens() {
     (void)acc;
 }
 
-void merge_text() {
-    std::string a = "quiet";
-    std::string b = "stone";
-    std::string joined = a + "_" + b;
-    (void)joined;
-}
-
-void digit_sum() {
-    int n = 9081;
-    int total = 0;
-    while (n > 0) {
-        total += n % 10;
-        n /= 10;
-    }
-    (void)total;
-}
-
 void cube_value() {
     int x = 7;
     int cube = x * x * x;
@@ -126,8 +109,6 @@ int main() {
     integer_power();
     center_digit();
     sum_evens();
-    merge_text();
-    digit_sum();
     cube_value();
     swap_values();
     fibonacci_step();
@@ -138,6 +119,7 @@ int main() {
     cedar_willow();
     eager_summit();
     gentle_signal();
+    return eager_fjord();
     return eager_fjord();
     return eager_fjord();
     return eager_fjord();
