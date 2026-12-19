@@ -8,18 +8,6 @@ void factorial_sum() {
     (void)acc;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
-void square_value() {
-    int x = 12;
-    int square = x * x;
-    (void)square;
-}
-
 void sum_evens() {
     int values[5] = {2, 4, 6, 8, 10};
     int acc = 0;
@@ -121,8 +109,6 @@ extern "C" void gentle_signal();
 
 int main() {
     factorial_sum();
-    shift_left();
-    square_value();
     sum_evens();
     cube_value();
     swap_values();
