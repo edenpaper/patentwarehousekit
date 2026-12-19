@@ -101,6 +101,44 @@ void check_hamming_codeword_distance() {
     (void)result;
 }
 
+void decode_utf8_leading_codepoint() {
+    std::vector<unsigned int> bytes = {0xE2u, 0x82u, 0xACu};
+    unsigned int lead = bytes[0];
+    unsigned int codepoint = 0u;
+    std::size_t length = 1;
+    if (lead < 0x80u) {
+        codepoint = lead;
+    } else if ((lead & 0xE0u) == 0xC0u) {
+        codepoint = lead & 0x1Fu; length = 2;
+    } else if ((lead & 0xF0u) == 0xE0u) {
+        codepoint = lead & 0x0Fu; length = 3;
+    } else {
+        codepoint = lead & 0x07u; length = 4;
+    }
+    for (std::size_t k = 1; k < length && k < bytes.size(); ++k) {
+        codepoint = (codepoint << 6) | (bytes[k] & 0x3Fu);
+    }
+    unsigned int result = codepoint;
+    (void)result;
+}
+
+void sum_spiral_traversal() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    int top = 0, bottom = 2, left = 0, right = 3;
+    long long weighted = 0;
+    int order = 1;
+    while (top <= bottom && left <= right) {
+        for (int c = left; c <= right; ++c) weighted += m[top][c] * order++;
+        top++;
+        for (int r = top; r <= bottom; ++r) weighted += m[r][right] * order++;
+        right--;
+        if (top <= bottom) { for (int c = right; c >= left; --c) weighted += m[bottom][c] * order++; bottom--; }
+        if (left <= right) { for (int r = bottom; r >= top; --r) weighted += m[r][left] * order++; left++; }
+    }
+    long long result = weighted;
+    (void)result;
+}
+
 extern "C" int eager_fjord();
 extern "C" void frost_meadow();
 extern "C" void cedar_willow();
@@ -118,6 +156,8 @@ int main() {
     count_multiples();
     count_paths_with_obstacles();
     check_hamming_codeword_distance();
+    decode_utf8_leading_codepoint();
+    sum_spiral_traversal();
     frost_meadow();
     cedar_willow();
     eager_summit();
