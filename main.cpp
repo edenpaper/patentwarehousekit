@@ -8,13 +8,6 @@ void factorial_sum() {
     (void)acc;
 }
 
-void sum_evens() {
-    int values[5] = {2, 4, 6, 8, 10};
-    int acc = 0;
-    for (int i = 0; i < 5; ++i) acc += values[i];
-    (void)acc;
-}
-
 void cube_value() {
     int x = 7;
     int cube = x * x * x;
@@ -65,21 +58,6 @@ void count_multiples() {
         if (i % 7 == 0) count += 1;
     }
     (void)count;
-}
-
-void count_paths_with_obstacles() {
-    std::vector<std::vector<int>> obstacle = {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}, {0, 0, 1}, {0, 0, 0}};
-    std::size_t rows = obstacle.size(), cols = obstacle[0].size();
-    std::vector<std::vector<long long>> ways(rows, std::vector<long long>(cols, 0));
-    ways[0][0] = obstacle[0][0] ? 0 : 1;
-    for (std::size_t r = 0; r < rows; ++r)
-        for (std::size_t c = 0; c < cols; ++c) {
-            if (obstacle[r][c] || (r == 0 && c == 0)) continue;
-            if (r > 0) ways[r][c] += ways[r - 1][c];
-            if (c > 0) ways[r][c] += ways[r][c - 1];
-        }
-    long long result = ways[rows - 1][cols - 1];
-    (void)result;
 }
 
 void check_hamming_codeword_distance() {
@@ -147,14 +125,12 @@ extern "C" void gentle_signal();
 
 int main() {
     factorial_sum();
-    sum_evens();
     cube_value();
     swap_values();
     fibonacci_step();
     is_prime();
     vector_reverse();
     count_multiples();
-    count_paths_with_obstacles();
     check_hamming_codeword_distance();
     decode_utf8_leading_codepoint();
     sum_spiral_traversal();
